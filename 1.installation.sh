@@ -7,21 +7,18 @@ if [ "$USERID" -ne 0 ]; then
     exit 1
 fi
 
+VALIDATE(){
+    if [ $1 -ne 0 ];then
+        echo "Failed to install $2.Please check your network connection and try again."
+        exit 1
+    else
+        echo "$2 installed successfully."
+    fi 
+}
 
 dnf install mysql -y
+VALIDATE $? "Mysql"
 
-if [ $? -ne 0 ];then
-    echo "Failed to install MySQL.Please check your network connection and try again."
-    exit 1
-else
-    echo "MySQL installed successfully."
-fi 
 
 dnf install nginx -y
-
-if [ $? -ne 0 ];then
-    echo "Failed to install Nginx.Please check your network connection and try again."
-    exit 1
-else
-    echo "Nginx installed successfully."
-fi 
+VALIDATE $? "Nginx"
