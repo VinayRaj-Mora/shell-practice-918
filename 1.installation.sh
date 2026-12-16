@@ -7,7 +7,7 @@ if [ "$USERID" -ne 0 ]; then
     exit 1
 fi
 
-dnf install -y git
+dnf install gitt -y
 
 if [ $? -ne 0 ];then
     echo "Failed to install git.Please check your network connection and try again."
